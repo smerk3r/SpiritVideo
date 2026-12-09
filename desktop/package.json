@@ -1,6 +1,50 @@
 {
-  "name":"spiritvideo-desktop","version":"0.1.0","private":true,
-  "scripts":{"dev":"vite","build":"tsc -b && vite build"},
-  "dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},
-  "devDependencies":{"@types/react":"^18.3.3","@types/react-dom":"^18.3.0","@vitejs/plugin-react":"^4.3.1","typescript":"^5.5.4","vite":"^5.4.0"}
+  "name": "spiritvideo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SpiritVideo by ProjectFixDev",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "dist:win": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron": "^32.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "dev.projectfix.spiritvideo",
+    "productName": "SpiritVideo",
+    "artifactName": "SpiritVideo-Setup.exe",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "extraResources": [
+      { "from": "resources/backend", "to": "backend", "filter": ["SpiritVideoAPI.exe"] },
+      { "from": "resources/ffmpeg", "to": "ffmpeg", "filter": ["ffmpeg.exe"] }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "publisherName": "ProjectFixDev"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SpiritVideo",
+      "deleteAppDataOnUninstall": false
+    }
+  }
 }
