@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(SpiritVideoMediaExtensions C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+add_library(spiritvideo_media STATIC media_extensions.c)
+target_include_directories(spiritvideo_media PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
