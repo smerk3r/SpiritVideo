@@ -25,10 +25,12 @@ jobs:
       - name: Install FFmpeg
         shell: pwsh
         run: |
-          choco install ffmpeg --no-progress -y
-          $ffmpeg = (Get-Command ffmpeg.exe).Source
+          Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile ffmpeg.zip
+          Expand-Archive -Path ffmpeg.zip -DestinationPath ffmpeg-unpacked -Force
+          $ffmpeg = Get-ChildItem -Path ffmpeg-unpacked -Filter ffmpeg.exe -Recurse | Select-Object -First 1
+          if (-not $ffmpeg) { throw "FFmpeg executable was not found in the downloaded archive." }
           New-Item -ItemType Directory -Force desktop/resources/ffmpeg | Out-Null
-          Copy-Item $ffmpeg desktop/resources/ffmpeg/ffmpeg.exe
+          Copy-Item $ffmpeg.FullName desktop/resources/ffmpeg/ffmpeg.exe
       - name: Package Python rendering API
         shell: pwsh
         run: |
