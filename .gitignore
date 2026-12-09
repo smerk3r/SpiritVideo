@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+.gradle/
+.idea/
+.vscode/
+.env
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
