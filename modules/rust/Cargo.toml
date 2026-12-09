@@ -1,0 +1,9 @@
+[package]
+name = "spiritvideo-media-core"
+version = "0.1.0"
+edition = "2021"
+description = "Small media input validation core for SpiritVideo"
+
+[lib]
+name = "spiritvideo_media_core"
+path = "src/lib.rs"
